@@ -9,8 +9,11 @@ public class AdventureTime {
      * @throws IOException
      */
     public static void main(String[] args) throws IOException {
-
-
+        int challengeone = challengeOne("testinputOneTwo.txt");
+        int challengetwo = challengeTwo("testinputOneTwo.txt");
+        int challengethree = challengeThree("testinputThreeFour.txt");
+        int challengefour = challengeFour("testinputThreeFour.txt");
+        writeFileAllAnswers("AdventureTime.txt", challengeone, challengetwo, challengethree, challengefour);
     }
 
     /** TODO 1
@@ -22,7 +25,14 @@ public class AdventureTime {
      * @throws IOException
      */
     public static int challengeOne(String fileName) throws IOException {
-        return 0;
+        int[] list = readFile(fileName);
+        int number = 0;
+        for (int i = 1; i<list.length; i++){
+            if (list[i] > list[i-1]){
+                number++;
+            }
+        }
+        return number;
     }
 
     /** TODO 2
@@ -34,7 +44,16 @@ public class AdventureTime {
      * @throws FileNotFoundException
      */
     public static int challengeTwo(String fileName) throws FileNotFoundException {
-        return 0;
+        int[] list = readFile(fileName);
+        int number = 0;
+        for (int i = 3; i<list.length; i++){
+            int A = list[i-3] + list [i-1] + list [i-2];
+            int B = list[i-2] + list[i-1] + list[i];
+            if (A<B){
+                number++;
+            }
+        }
+        return number;
     }
 
     /** TODO 3
@@ -46,7 +65,23 @@ public class AdventureTime {
      * @throws FileNotFoundException
      */
     public static int challengeThree(String fileName) throws FileNotFoundException {
-        return 0;
+        String[] commands = readFileTwo(fileName);
+        int horizontal = 0;
+        int depth = 0;
+        for (int i = 0; i<commands.length; i++){
+            String[] separate = commands[i].split(" ");
+            int movement = Integer.parseInt(separate[1]);
+            if (separate[0].equals("forward")){
+                horizontal += movement;
+            }
+            else if (separate[0].equals("up")){
+                depth -= movement;
+            }
+            else{
+                depth+= movement;
+            }
+        }
+        return horizontal*depth;
     }
 
     /** TODO 4
@@ -58,7 +93,25 @@ public class AdventureTime {
      * @throws FileNotFoundException
      */
     public static int challengeFour(String filename) throws FileNotFoundException {
-        return 0;
+        String[] commands = readFileTwo(filename);
+        int horizontal = 0;
+        int depth = 0;
+        int aim = 0;
+        for (int i = 0; i<commands.length; i++){
+            String[] separate = commands[i].split(" ");
+            int movement = Integer.parseInt(separate[1]);
+            if (separate[0].equals("forward")){
+                horizontal += movement;
+                depth += movement*aim;
+            }
+            else if (separate[0].equals("up")){
+                aim -= movement;
+            }
+            else{
+                aim+= movement;
+            }
+        }
+        return horizontal*depth;
     }
 
     /** This method will write the values passed as challengeOne, challengeTwo, challengeThree, and challengeFour to a text file.
@@ -85,6 +138,19 @@ public class AdventureTime {
         int index = 0;
         while (scanner.hasNextLine()) {
             data[index++] = scanner.nextInt();
+        }
+        scanner.close();
+        return data;
+    }
+
+    private static String[] readFileTwo(String inputFilename) throws FileNotFoundException {
+        File file = new File(inputFilename);
+        Scanner scanner = new Scanner(file);
+        int numberOfLinesInFile = countLinesInFile(inputFilename);
+        String[] data = new String[numberOfLinesInFile];
+        int index = 0;
+        while (scanner.hasNextLine()) {
+            data[index++] = scanner.nextLine();
         }
         scanner.close();
         return data;
